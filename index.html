@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Turnos | Salud y Bienestar</title>
+    <meta name="description" content="Agenda tu turno de forma rápida y sencilla. Elige el horario que mejor te convenga.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i data-lucide="calendar-check"></i>
+                <h1>Gestión de Turnos</h1>
+            </div>
+            <p>Reserva tu espacio con nosotros de manera eficiente.</p>
+        </header>
+
+        <main>
+            <section class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="btn-icon"><i data-lucide="chevron-left"></i></button>
+                    <h2 id="currentMonthYear">Mayo 2026</h2>
+                    <button id="nextMonth" class="btn-icon"><i data-lucide="chevron-right"></i></button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="day-name">Dom</div>
+                    <div class="day-name">Lun</div>
+                    <div class="day-name">Mar</div>
+                    <div class="day-name">Mié</div>
+                    <div class="day-name">Jue</div>
+                    <div class="day-name">Vie</div>
+                    <div class="day-name">Sáb</div>
+                </div>
+                <div id="calendarDays" class="calendar-days">
+                    <!-- Days will be injected here -->
+                </div>
+            </section>
+
+            <section id="timeSlotsSection" class="time-slots-section hidden">
+                <h3>Horarios disponibles para el <span id="selectedDateText">--</span></h3>
+                <div id="timeSlotsGrid" class="time-slots-grid">
+                    <!-- Time slots will be injected here -->
+                </div>
+            </section>
+
+            <div id="bookingModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h3>Confirmar Turno</h3>
+                    <p id="modalAppointmentInfo"></p>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="userName">Nombre Completo</label>
+                            <input type="text" id="userName" required placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label for="userPhone">Teléfono / WhatsApp</label>
+                            <input type="tel" id="userPhone" required placeholder="Ej: +54 9 ...">
+                        </div>
+                        <button type="submit" id="confirmBookingBtn" class="btn-primary">Agendar Turno</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Sistema de Turnos. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
